@@ -6,7 +6,15 @@ Joria CLI 为 agents 提供笔记列表、详情、关键词和日期搜索，�
 
 ## 安装和配置
 
-解压与电脑架构匹配的发行包，将其中的 `joria` 放到 `PATH` 下的目录中。用 `joria --version` 检查安装。
+一行命令安装 GitHub 上的最新发行版。
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/nanbingxyz/Joria-cli/main/install.sh | sh
+```
+
+安装脚本会选择与电脑匹配的架构，校验 SHA-256 后安装到 `~/.local/bin`。如有需要，将该目录加入 `PATH`，再运行 `joria --version` 检查安装。也可以通过 `JORIA_INSTALL_DIR` 指定安装目录。
+
+手动安装时，解压对应架构的发行包，将 `joria` 放到 `PATH` 下的目录中。
 
 Joria 正在运行时，可以查找它已打开的数据库。使用 Joria 自定义存储位置时，也可以直接在 App 设置里确认 `joria.db` 的位置。
 

@@ -6,7 +6,15 @@ Joria CLI gives agents read-only access to a local Joria notebook. List notes, r
 
 ## Install and configure
 
-Extract the archive for your Mac and place the `joria` executable in a directory on your `PATH`. Run `joria --version` to check the installation.
+Run this command to install the latest GitHub release.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/nanbingxyz/Joria-cli/main/install.sh | sh
+```
+
+The installer selects the binary for your Mac, verifies its SHA-256 checksum, and installs it in `~/.local/bin`. Add that directory to your shell's `PATH` if needed, then run `joria --version`. To use a different directory, run the installer with `JORIA_INSTALL_DIR` set.
+
+If you prefer a manual installation, extract the archive for your Mac and place `joria` in a directory on your `PATH`.
 
 While Joria is running, the CLI can find the database it has open. You can also find the location of `joria.db` in Joria's storage settings.
 
