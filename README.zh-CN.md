@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Joria CLI 为 agents 提供笔记列表、详情、关键词和日期搜索，以及篇数和字数统计。macOS 14+ 支持 Apple Silicon 和 Intel。所有笔记命令以 SQLite 只读模式访问 Joria，配置保存在 CLI 自己的文件中。
+Joria CLI 为 agents 提供笔记列表、详情、关键词和日期搜索，以及篇数和字数统计。macOS 14+ 支持 Apple Silicon 和 Intel。所有笔记命令以 SQLite 只读模式访问 [Joria](https://joria.app)，配置保存在 CLI 自己的文件中。
 
 ## 安装和配置
 

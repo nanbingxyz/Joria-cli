@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-Joria CLI gives agents read-only access to a local Joria notebook. List notes, read their full Markdown, search by keyword and date, or count notes and words. It runs on macOS 14 or later on Apple Silicon and Intel Macs.
+Joria CLI gives agents read-only access to a local [Joria](https://joria.app) notebook. List notes, read their full Markdown, search by keyword and date, or count notes and words. It runs on macOS 14 or later on Apple Silicon and Intel Macs.
 
 ## Install and configure
 
