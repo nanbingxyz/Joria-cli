@@ -1,12 +1,14 @@
 # Joria CLI
 
-Joria CLI 为 agents 提供笔记列表、详情、关键词和日期搜索，以及篇数和字数统计。macOS 14+ 支持 Apple Silicon 和 Intel。所有笔记命令以 SQLite 只读模式访问 Joria，配置保存在 CLI 自己的文件中。
+[简体中文](README.zh-CN.md)
 
-## 安装和配置
+Joria CLI gives agents read-only access to a local Joria notebook. List notes, read their full Markdown, search by keyword and date, or count notes and words. It runs on macOS 14 or later on Apple Silicon and Intel Macs.
 
-解压与电脑架构匹配的发行包，将其中的 `joria` 放到 `PATH` 下的目录中。用 `joria --version` 检查安装。
+## Install and configure
 
-Joria 正在运行时，可以查找它已打开的数据库。使用 Joria 自定义存储位置时，也可以直接在 App 设置里确认 `joria.db` 的位置。
+Extract the archive for your Mac and place the `joria` executable in a directory on your `PATH`. Run `joria --version` to check the installation.
+
+While Joria is running, the CLI can find the database it has open. You can also find the location of `joria.db` in Joria's storage settings.
 
 ```sh
 joria config detect-db --json
@@ -14,31 +16,31 @@ joria config set db-path "/path/to/joria.db"
 joria config show --json
 ```
 
-探测结果供确认，`config set` 校验并保存选定路径。CLI 路径优先级为 `--db`、`JORIA_DB`、已保存路径。macOS 配置文件位于 `~/Library/Application Support/Joria CLI/config.json`。即使 Joria 已退出，也可从已配置的库读取。迁移存储位置后，重新设置路径即可。用 `joria config unset db-path` 清除保存项。
+Review the detected candidates, then use `config set` to validate and save the selected path. The CLI checks `--db` first, then `JORIA_DB`, then the saved path. On macOS it stores its configuration in `~/Library/Application Support/Joria CLI/config.json`. A configured database can be read while Joria is closed. If you move the database, set the new path. Use `joria config unset db-path` to clear the saved path.
 
-## 给 agents 的用法
+## Use from agents
 
 ```sh
 joria list --json --limit 20
 joria list --json --limit 20 --cursor "<next_cursor>"
 joria show "<id>" --json
 joria show "<id>" --format markdown
-joria search "项目复盘" --from 2026-12-01 --to 2026-12-18 --tz Asia/Shanghai --json
+joria search "project retrospective" --from 2026-12-01 --to 2026-12-18 --tz Asia/Shanghai --json
 joria search --on 2026-12-18 --tz Asia/Shanghai --json
 joria stats --group-by day --tz Asia/Shanghai --json
 ```
 
-- `list` 和 `search` 返回 `items` 与 `next_cursor`。每条笔记包含 `id`、`created_at`、`updated_at`、`pinned` 和 `preview`。`id` 是 Joria Git Backup 的稳定 ID。摘要清理 Markdown 后按可见字符取前 100 个。结果置顶优先，再按创建时间和内部 ID 倒序。续页时保持相同数据库与筛选条件。
-- `show --json` 返回 `content` 及元数据。`--format markdown` 按原样输出正文。
-- 关键词匹配原始正文的字面子串，传统 ASCII 英文字母忽略大小写。日期基于创建时间，`--from` 和 `--to` 都包含对应的本地日。默认使用系统时区，JSON 时间戳使用 UTC。
-- `stats` 返回 `note_count`、`word_count` 和 `time_zone`，`--group-by day` 增加 `days`。合计及分组共用日期筛选。字数基于清理后的全文，汉字逐字计数，其他字母或数字按 Unicode 词段计数。
-- `--json` 成功时只向 stdout 写 JSON。搜索无匹配时返回空数组，`next_cursor` 为 `null`。错误写入 stderr，结构为 `{"error":{"code":"note_not_found","message":"note not found"}}`。退出状态 `0` 表示成功，`2` 表示参数或游标错误，`1` 表示操作失败。常用错误码包括 `db_not_configured`、`db_not_found`、`db_access_denied`、`schema_unsupported` 和 `database_busy`。
+- `list` and `search` return `items` and `next_cursor`. Each item contains `id`, `created_at`, `updated_at`, `pinned`, and `preview`. The ID comes from Joria's stable Git Backup mapping. A preview contains the first 100 visible characters after Markdown formatting is removed. Pinned notes come first, followed by descending creation time and internal ID. Use the same database and filters when continuing with a cursor.
+- `show --json` returns `content` and the note's metadata. `--format markdown` writes the original Markdown.
+- Keyword search matches literal substrings in the original note body and ignores ASCII letter case. Date filters use the creation date. Both `--from` and `--to` include their respective local calendar days. The time zone defaults to the system time zone. JSON timestamps use UTC.
+- `stats` returns `note_count`, `word_count`, and `time_zone`. Add `--group-by day` for `days`. Totals and daily counts use the same date filters. Word counts use the full plain text of each note. Each Han character counts as one, and other letters and numbers are counted by Unicode word segment.
+- With `--json`, successful commands write JSON to stdout. A search with no matches returns an empty `items` array and a `null` cursor. Errors are written to stderr as JSON, for example `{"error":{"code":"note_not_found","message":"note not found"}}`. Exit status `0` means success, `2` means an invalid argument or cursor, and `1` means an operation failed. Common error codes include `db_not_configured`, `db_not_found`, `db_access_denied`, `schema_unsupported`, and `database_busy`.
 
-数据库需要具备当前 Joria 使用的笔记表与稳定 ID 映射。遇到旧数据库结构时，可先在兼容的 Joria App 中打开该库完成迁移。
+The database must have the notes table and stable ID mapping used by current versions of Joria. For an older schema, open the database in a compatible Joria App to let it migrate.
 
-## 从源码构建
+## Build from source
 
-使用 Go 1.27 或更新版本。
+Use Go 1.27 or later.
 
 ```sh
 go test ./...
@@ -46,4 +48,4 @@ go build -o joria ./cmd/joria
 ./scripts/package-macos.sh v0.1.0
 ```
 
-发行脚本在 `dist/` 生成两个架构的压缩包和 `SHA256SUMS`。
+The packaging script writes the archives for both architectures and `SHA256SUMS` to `dist/`.

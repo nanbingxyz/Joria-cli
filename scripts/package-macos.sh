@@ -20,7 +20,7 @@ for arch in arm64 amd64; do
     mkdir "$bundle"
     CGO_ENABLED=0 GOOS=darwin GOARCH="$arch" "$go_bin" build -mod=readonly -trimpath -buildvcs=false \
         -ldflags="-s -w -macos=14.0 -X main.version=$version" -o "$bundle/joria" ./cmd/joria
-    cp README.md "$bundle/"
+    cp README.md README.zh-CN.md "$bundle/"
     tar -czf "$release_dir/$name.tar.gz" -C "$staging" "$name"
 done
 
